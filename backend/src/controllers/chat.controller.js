@@ -39,7 +39,7 @@ export const handleQuery = async (req, res) => {
     const recentHistory = await getRecentHistory(sessionId, 6);
 
     failureStage = "retrieving relevant PDF chunks";
-    const retrievedChunks = await searchSimilarChunks(normalizedQuery, 3);
+    const retrievedChunks = await searchSimilarChunks(normalizedQuery);
 
     let aiAnswer;
     if (retrievedChunks.length === 0) {
