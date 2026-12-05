@@ -1,13 +1,7 @@
 import "../config/loadEnv.js";
 import { GoogleGenerativeAI } from "@google/generative-ai";
-
-// text-embedding-004 is no longer available; gemini-embedding-001 is the
-// current supported embedding model (3072-dimensional vectors).
 const genAI = new GoogleGenerativeAI(process.env.GOOGLE_API_KEY);
 const embeddingsClient = genAI.getGenerativeModel({ model: "gemini-embedding-001" });
-
-// Free-tier limit: 100 embed requests / minute.
-// Process in batches of BATCH_SIZE with a cooldown between batches.
 const BATCH_SIZE = 90;
 const BATCH_DELAY_MS = 65_000; // 65 s — just over a minute to clear the window
 const MAX_RETRIES = 3;

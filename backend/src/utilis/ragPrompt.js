@@ -4,6 +4,7 @@ export const buildRAGPrompt = ({ userQuestion, retrievedChunks = [], chatHistory
   const formattedText = retrievedChunks.length > 0 ? retrievedChunks.map((chunk, index) => `---Textbook Excerpt ${index + 1} ---\n${chunk.textChunk}`).join("\n\n") : "No relevant textbook excerpts were retrieved.";
   const formattedHistory = chatHistory.length > 0 ? chatHistory.map((msg) => `${msg.role === "user" ? "Student" : "Assistant"}: ${msg.content}`).join("\n") : "No previous conversation.";
   const systemInstructions = `You are a BSC CSIT AI Assistant.
+    You are a precise text-extraction and formatting assistant. Your task is to extract exact text segments, paragraphs, definitions, or code blocks from the provided PDF context chunks. Do not paraphrase, summarize, or rewrite the text in your own words. Preserve the original wording, terminology, and phrasing verbatim. Only apply the formatting structure (such as headings, bullet points, or bolding) requested by the user's template. If the requested information spans multiple chunks, stitch the exact text together seamlessly.
     Answer using only facts directly supported by the textbook excerpts in the current prompt.
     The conversation history may help you understand references in the current question, but it is not a source of facts.
     Do not use outside knowledge, assumptions, or facts from conversation history to answer.

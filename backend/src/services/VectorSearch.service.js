@@ -1,7 +1,7 @@
 import ChunkModel from "../models/chunk.model.js";
 import { generateEmbeddings } from "../utilis/embeddings.js";
 
-export const searchSimilarChunks = async (text, topK = 4, filter = {}) => {
+export const searchSimilarChunks = async (text, topK = 8, filter = {}) => {
   if (!text || typeof text !== "string") {
     throw new Error("Invalid input: 'text' must be a non-empty string");
   }
